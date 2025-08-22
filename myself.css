@@ -1,0 +1,95 @@
+:root{
+  --bg-img: url('space.jpg'); /* เปลี่ยนเป็นรูปพื้นหลัง */
+}
+
+*{box-sizing:border-box;}
+body,html{
+  margin:0; height:100%;
+  font-family:"Kanit",sans-serif;
+}
+
+.scene{
+  position:relative;
+  min-height:100vh;
+  background: #000 urlvar(--bg-img) no-repeat center/cover;
+  overflow:hidden;
+}
+
+.stars, .stars2, .stars3 {
+  position:absolute;
+  width:100%; height:100%;
+  background: transparent url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
+  animation: moveStars 60s linear infinite;
+}
+.stars2{animation-duration:100s;opacity:0.6;}
+.stars3{animation-duration:150s;opacity:0.4;}
+@keyframes moveStars {
+  from{background-position:0 0;}
+  to{background-position:-10000px 5000px;}
+}
+
+.title-bubble{
+  position:absolute; top:20px; left:20px;
+  padding:12px 28px;
+  background: linear-gradient(#eee,#bbb);
+  border-radius:25px;
+  border:3px solid #111;
+}
+.title-bubble span{
+  font-size:36px; font-weight:bold;
+}
+.curve-arrow{
+  position:absolute;
+  width:100px;
+  left:50%; top:100%;
+  transform: translateX(-50%) scale(0.6);
+}
+
+/* ====== รูปคน + animation ====== */
+.portrait{
+  position:absolute;
+  bottom:10px; left:70px;
+  margin:0;
+}
+.portrait img{
+  width:230px; height:auto;
+  animation: zoomInOut 4s ease-in-out infinite;
+}
+@keyframes zoomInOut {
+  0%,100%{ transform: scale(1); }
+  50%{ transform: scale(1.07); }
+}
+
+/* ====== กรอบข้อความ ====== */
+.info-bubble{
+  position:absolute;
+  top:120px; right:40px;
+  width:450px; /* กว้างขึ้น */
+  background:#d4d2d2;
+  border:3px solid #111;
+  border-radius:50px;
+  padding:30px 40px; /* padding มากขึ้น */
+  font-size:20px;    /* ข้อความใหญ่ขึ้น */
+  line-height:1.8;
+  box-shadow:10px 10px 0 #000;
+  animation: bubblePulse 3s ease-in-out infinite;
+  clip-path: path("M20,40 Q140,0 340,30 T400,40 Q420,100 410,180 L400,300 Q380,340 340,360 L80,360 Q40,350 30,320 L20,280 Q10,200 20,40 Z");
+}
+.info-bubble .label{font-weight:bold;}
+
+@keyframes bubblePulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+/* ====== ลูกศรมุมขวา (เป็นลิงก์) ====== */
+.corner-arrow{
+  position:absolute; top:10px; right:10px;
+  width:110px;
+  display:inline-block;
+  cursor:pointer;
+}
+.corner-arrow:hover{
+  transform: scale(1.1);
+  transition: transform 0.3s;
+}
